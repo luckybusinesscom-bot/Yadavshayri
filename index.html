@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yadav Shayari Book - Shiva</title>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ background:radial-gradient(ellipse at center,#34465a,#182330 55%,#080d14);
+ font-family:Georgia,serif;color:white;overflow-x:hidden;
+}
+
+.header{text-align:center;padding:24px 10px 12px}
+.header h1{color:#e8d3a4;font-size:23px;letter-spacing:2px}
+.header p{color:#aab4c0;font-size:12px;margin-top:8px;letter-spacing:2px}
+
+.stage{
+ width:100%;display:flex;justify-content:center;align-items:center;
+ padding:25px 5px;perspective:2500px;
+}
+
+.book-shadow{
+ position:relative;width:min(96vw,1000px);
+ aspect-ratio:960/650;filter:drop-shadow(0 30px 25px #000a);
+}
+
+#book{width:100%;height:100%}
+
+.page{background:#f4ead5;color:#392d20;overflow:hidden}
+
+.page-content{
+ position:relative;width:100%;height:100%;padding:7% 8%;
+ background:
+ repeating-linear-gradient(0deg,transparent,transparent 3px,#9b825015 4px),
+ linear-gradient(90deg,#e6d9bf,#fff9eb 10%,#fff9eb 90%,#e7dcc5);
+ box-shadow:inset 0 0 22px #72532b15;
+}
+
+.left-paper{
+ background:
+ repeating-linear-gradient(0deg,transparent,transparent 3px,#9b825015 4px),
+ linear-gradient(270deg,#e1d3b8,#fff8e8 10%,#fff8e8 90%,#e5d8bd);
+}
+
+.page-content h2{
+ color:#60472c;font-size:clamp(15px,2.6vw,27px);
+ margin-bottom:18px;border-bottom:1px solid #c6b18b;padding-bottom:12px;
+}
+
+.page-content p{
+ color:#44392d;font-size:clamp(11px,1.6vw,17px);
+ line-height:1.85;text-align:justify;
+}
+
+.number{
+ position:absolute;bottom:13px;left:0;right:0;
+ text-align:center;color:#9a896c;font-size:11px;
+}
+
+.signature{
+ position:absolute;bottom:33px;left:0;right:0;
+ text-align:center;color:#a58b60;font-size:10px;font-style:italic;
+}
+
+.index-list{list-style:none;margin-top:8px}
+
+.index-list li{
+ display:flex;justify-content:space-between;gap:5px;
+ padding:5px 0;border-bottom:1px dotted #b9a783;
+ color:#493a29;font-size:clamp(9px,1.35vw,14px);
+}
+
+.cover{
+ background:linear-gradient(120deg,#071c18,#194a3a,#071c18);
+ border:5px double #c6a45e;color:#f0d99c;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ box-shadow:inset 0 0 35px #0009;
+}
+
+.cover h2{
+ color:#f1d69a;font-size:clamp(20px,3vw,36px);
+ line-height:1.5;border:none;
+}
+
+.cover p{
+ color:#d9c28e;letter-spacing:3px;font-size:11px;text-align:center;
+}
+
+.ornament{color:#d7b66b;font-size:30px;margin:18px}
+
+.controls{
+ display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:10px;padding:15px 8px;
+}
+
+button{
+ background:linear-gradient(145deg,#e4c47e,#a98240);
+ border:1px solid #d8b976;border-radius:8px;
+ padding:13px 19px;color:#17221d;font-size:13px;
+ font-weight:bold;cursor:pointer;
+}
+
+button:active{transform:scale(.95)}
+.info{text-align:center;color:#e3d5b7;padding:12px}
+.hint{text-align:center;color:#929eab;font-size:12px;padding:8px 10px 25px}
+
+@media(max-width:600px){
+ .header h1{font-size:18px}
+ .stage{padding:35px 2px}
+ .book-shadow{width:98vw}
+ .page-content{padding:7% 6%}
+ .page-content h2{margin-bottom:10px;padding-bottom:7px}
+ .page-content p{line-height:1.6}
+ .controls{gap:7px}
+ button{padding:11px 12px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <h1>YADAV KA ATTITUDE 👑</h1>
+ <p>ROYAL SHAYARI COLLECTION • SHIVA</p>
+</header>
+
+<main class="stage">
+ <div class="book-shadow">
+  <div id="book">
+
+   <!-- FRONT COVER -->
+   <div class="page" data-density="hard">
+    <div class="page-content cover">
+     <p>PREMIUM SHAYARI EDITION</p>
+     <div class="ornament">✦</div>
+     <h2>YADAV JI<br>KI SHAYARI</h2>
+     <div class="ornament">❖</div>
+     <p>ATTITUDE • ROYAL • SWAG</p>
+     <br>
+     <p>WRITTEN WITH SHIVA</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</main>
+
+<div class="controls">
+ <button onclick="flipPrev()">◀ PREVIOUS</button>
+ <button onclick="flipNext()">NEXT ▶</button>
+ <button onclick="fullScreen()">⛶ FULL SCREEN</button>
+</div>
+
+<div class="info" id="pageInfo">Loading Book...</div>
+
+<div class="hint">
+ Drag Pages • Swipe Left/Right • Arrow Keys
+</div>
+
+<script>
+
+/* =================================
+   39 ORIGINAL SHAYARI PAGES
+================================= */
+
+const pages = [
+
+{
+title:"यादव एटीट्यूड 🔥",
+text:`ना डरते हैं किसी से, ना झुकते हैं किसी के आगे,<br>
+यादव हैं हम, अपनी अलग ही है दुनिया के धागे।
+<br><br>
+दोस्ती में साथ निभाते हैं दिल से,<br>
+जो एक बार दिल में बस जाए, उसे नहीं छोड़ते अकेले।`
+},
+
+{
+title:"यादव रॉयल एटीट्यूड 👑",
+text:`ना किसी के आगे झुकने का शौक रखते हैं,<br>
+ना किसी को नीचा दिखाने का ख्वाब रखते हैं।
+<br><br>
+यादव हैं हम, अपनी अलग पहचान रखते हैं,<br>
+दिल में इज्जत और जुबां पर साफ बात रखते हैं।
+<br><br>
+भीड़ में चलना हमारी आदत नहीं,<br>
+मेहनत से मुकाम बनाना हमारी फितरत है।`
+},
+
+{
+title:"Yadav Attitude 🔥",
+text:`शेर की दहाड़ से भी तेज़ है अपनी आवाज़,<br>
+जहाँ खड़े हो जाएं यादव, वहीं बन जाता है इतिहास।
+<br><br>
+बदनाम नहीं, अपने काम से पहचान बनाते हैं,<br>
+यादव हैं हम, मेहनत से आगे बढ़ते जाते हैं।`
+},
+
+{
+title:"यादव स्वैग 😎",
+text:`अपनी पहचान खुद बनाते हैं,<br>
+किसी के नाम से नहीं जाने जाते हैं।
+<br><br>
+यादव हैं हम, दिल में जुनून रखते हैं,<br>
+मेहनत के दम पर अपना रुतबा रखते हैं।
+<br><br>
+चेहरे पर मुस्कान, दिल में आग रखते हैं,<br>
+हम अपने उसूलों का अलग अंदाज रखते हैं।`
+},
+
+{
+title:"यादव की पहचान 👑",
+text:`खून में संस्कार और दिल में सम्मान रखते हैं,<br>
+यादव हैं हम, अपनी अलग पहचान रखते हैं।
+<br><br>
+वक्त आने पर अपनी काबिलियत दिखाएंगे,<br>
+मेहनत से हर मंजिल को पाएंगे।
+<br><br>
+नाम छोटा हो या बड़ा, काम बड़ा होना चाहिए,<br>
+हर यादव के दिल में अच्छे संस्कार होना चाहिए।`
+},
+
+{
+title:"यादव बादशाह 👑",
+text:`अपनी पहचान का अलग ही अंदाज रखते हैं,<br>
+यादव हैं हम, दिल में सबके लिए सम्मान रखते हैं।
+<br><br>
+ना किसी की नकल, ना किसी का सहारा है,<br>
+अपनी मेहनत ही हमारा सितारा है।
+<br><br>
+महफिल में नाम और दिलों में जगह बनाते हैं,<br>
+यादव हैं हम, अपने अंदाज से पहचाने जाते हैं।`
+},
+
+{
+title:"Yadav King 👑",
+text:`नाम से नहीं, काम से जाने जाते हैं,<br>
+हम यादव हैं, अपनी पहचान खुद बनाते हैं।
+<br><br>
+पीठ पीछे बात करना हमारी आदत नहीं,<br>
+साफ दिल रखना हमारी खासियत है।
+<br><br>
+किस्मत के भरोसे नहीं बैठते हम,<br>
+अपनी मेहनत से रास्ते बनाते हैं।`
+},
+
+{
+title:"Yadav Power 💪",
+text:`हम वो बादशाह हैं जो तख्त के मोहताज नहीं,<br>
+जहाँ बैठ जाएं, वही दरबार बन जाता है।
+<br><br>
+लोग कहते हैं अंदाज अलग है हममें,<br>
+अरे ये तो यादवों का अपना स्टाइल है।
+<br><br>
+जमाना बदलेगा, हम और चमकेंगे,<br>
+यादव हैं हम, आगे बढ़ते रहेंगे।`
+},
+
+{
+title:"यादव का स्वाभिमान 🔥",
+text:`ना किसी के नाम का सहारा, ना किसी का गुरूर है,<br>
+यादव हैं हम, अपनी मेहनत पर पूरा विश्वास जरूर है।
+<br><br>
+अपनी मंजिल खुद ही बनाएंगे,<br>
+एक दिन अपनी पहचान से दुनिया में छा जाएंगे।
+<br><br>
+मेरी पहचान मेरे संस्कारों से होगी,<br>
+मेरे नाम से मेरी कहानी मशहूर होगी।`
+},
+
+{
+title:"यादवों का अंदाज 👑",
+text:`अंदाज अपना सबसे खास रखते हैं,<br>
+दिल में सपने और आंखों में आस रखते हैं।
+<br><br>
+यादव हैं हम, मेहनत से आगे बढ़ते हैं,<br>
+हर मुश्किल में हौसले अपने साथ रखते हैं।`
+},
+
+{
+title:"अपनी पहचान 🔥",
+text:`ना किसी की नकल, ना किसी की परछाई हैं,<br>
+अपनी मेहनत से अपनी पहचान बनाई है।
+<br><br>
+यादव नाम है, दिल में सम्मान रखते हैं,<br>
+हम अपनी अलग ही पहचान रखते हैं।`
+},
+
+{
+title:"दिल से यादव ❤️",
+text:`दिल में प्यार और बातों में मिठास रखते हैं,<br>
+रिश्तों के लिए हमेशा खास एहसास रखते हैं।
+<br><br>
+यादव हैं हम, दिल से रिश्ता निभाते हैं,<br>
+अपने लोगों के चेहरे पर मुस्कान लाते हैं।`
+},
+
+{
+title:"मेहनत का मुकाम 💪",
+text:`मंजिल मिले या रास्ता नया बनाना पड़े,<br>
+अपने सपनों के लिए आगे बढ़ते जाना पड़े।
+<br><br>
+यादव हैं हम, हिम्मत नहीं हारते,<br>
+मुश्किलों में भी अपने कदम नहीं रोकते।`
+},
+
+{
+title:"रॉयल जिंदगी 👑",
+text:`ना महंगे ताज का अरमान रखते हैं,<br>
+ना झूठी शान का सामान रखते हैं।
+<br><br>
+सादगी में भी रॉयल अंदाज रखते हैं,<br>
+यादव हैं हम, दिल में सम्मान रखते हैं।`
+},
+
+{
+title:"दोस्ती का रिश्ता 🤝",
+text:`दोस्ती में सच्चाई हमारी पहचान है,<br>
+अपने दोस्तों पर हमें बड़ा अभिमान है।
+<br><br>
+वक्त बदल जाए, हालात बदल जाएं,<br>
+सच्चे रिश्ते कभी नहीं बदल पाएं।`
+},
+
+{
+title:"खामोशी का अंदाज ✨",
+text:`हर बात का जवाब देना जरूरी नहीं,<br>
+हर महफिल में दिखना जरूरी नहीं।
+<br><br>
+खामोशी से भी पहचान बन जाती है,<br>
+मेहनत की रोशनी दूर तक जाती है।`
+},
+
+{
+title:"यादव स्वाभिमान 🚩",
+text:`अपनी जड़ों से जुड़कर रहना जानते हैं,<br>
+बड़ों का सम्मान करना जानते हैं।
+<br><br>
+यादव हैं हम, संस्कार हमारी शान हैं,<br>
+मेहनत और इज्जत हमारी पहचान हैं।`
+},
+
+{
+title:"सपनों की उड़ान 🦅",
+text:`आसमान छूने का अरमान रखते हैं,<br>
+हर दिन कुछ नया करने का जुनून रखते हैं।
+<br><br>
+रास्ते चाहे कितने भी मुश्किल हों,<br>
+हम आगे बढ़ने का हौसला रखते हैं।`
+},
+
+{
+title:"आखिरी शायरी ❤️",
+text:`नाम याद रहे या ना रहे, काम याद रहेगा,<br>
+अपना अच्छा व्यवहार हर दिल के पास रहेगा।
+<br><br>
+यादव हैं हम, संस्कारों से पहचान होगी,<br>
+मेहनत से अपनी एक नई कहानी होगी।
+<br><br>
+यही है अपना अंदाज, यही अपनी शान,<br>
+SHIVA के साथ याद रहेगी ये शायरी की पहचान।`
+},
+
+/* =================================
+   20 NEW SHAYARI
+================================= */
+
+{
+title:"यादवों की शान 👑",
+text:`हमारी पहचान किसी परिचय की मोहताज नहीं,<br>
+यादव हैं हम, ये बात कोई आम नहीं।
+<br><br>
+दिल में संस्कार और चेहरे पर मुस्कान रखते हैं,<br>
+अपनी मिट्टी से जुड़कर अपनी पहचान रखते हैं।`
+},
+
+{
+title:"रॉयल अंदाज 🔥",
+text:`ना दिखावे का शौक, ना झूठी शान रखते हैं,<br>
+हम अपने अंदाज में अपनी पहचान रखते हैं।
+<br><br>
+यादव हैं हम, दिल से साफ रहते हैं,<br>
+जो भी करते हैं, पूरे विश्वास से करते हैं।`
+},
+
+{
+title:"अपना उसूल 💯",
+text:`उसूलों पर चलना हमारी आदत है,<br>
+सच के साथ रहना हमारी ताकत है।
+<br><br>
+यादव नाम सिर्फ पहचान नहीं,<br>
+हमारे संस्कारों की भी एक अलग इबारत है।`
+},
+
+{
+title:"दिल की बात ❤️",
+text:`कुछ रिश्ते शब्दों से नहीं निभाए जाते,<br>
+कुछ अपने दिल से कभी भुलाए नहीं जाते।
+<br><br>
+यादव हैं हम, रिश्तों की कीमत जानते हैं,<br>
+अपने लोगों को हमेशा दिल में रखते हैं।`
+},
+
+{
+title:"मेहनत का जुनून 💪",
+text:`सपनों को हकीकत बनाना जानते हैं,<br>
+मुश्किल रास्तों पर भी चलना जानते हैं।
+<br><br>
+यादव हैं हम, हौसला कम नहीं रखते,<br>
+मेहनत के आगे कोई बहाना नहीं रखते।`
+},
+
+{
+title:"नाम ही पहचान 👑",
+text:`नाम छोटा हो या बड़ा, काम बड़ा होना चाहिए,<br>
+हर इंसान के दिल में सम्मान होना चाहिए।
+<br><br>
+यादव हैं हम, यही हमारी पहचान है,<br>
+संस्कार और मेहनत ही हमारी असली शान है।`
+},
+
+{
+title:"दोस्ती की मिसाल 🤝",
+text:`दोस्ती में ना मतलब, ना कोई हिसाब रखते हैं,<br>
+अपने दोस्तों के लिए खास एहसास रखते हैं।
+<br><br>
+वक्त चाहे जैसा भी हो, साथ निभाते हैं,<br>
+सच्चे रिश्तों को दिल से सजाते हैं।`
+},
+
+{
+title:"खुद पर भरोसा ✨",
+text:`किस्मत से ज्यादा मेहनत पर विश्वास रखते हैं,<br>
+अपने सपनों को पूरा करने की आस रखते हैं।
+<br><br>
+यादव हैं हम, रुकना नहीं जानते,<br>
+गिरकर फिर उठना अपनी पहचान मानते हैं।`
+},
+
+{
+title:"संस्कारों की पहचान 🚩",
+text:`बड़ों का सम्मान और छोटों से प्यार रखते हैं,<br>
+दिल में सबके लिए अच्छे विचार रखते हैं।
+<br><br>
+यादव हैं हम, संस्कार हमारी शान हैं,<br>
+अपनी संस्कृति पर हमें अभिमान है।`
+},
+
+{
+title:"खामोश बादशाह 😎",
+text:`शोर मचाकर पहचान नहीं बनाते,<br>
+अपने काम से मुकाम तक जाते हैं।
+<br><br>
+खामोशी भी हमारी कहानी कहती है,<br>
+मेहनत की चमक हर जगह रहती है।`
+},
+
+{
+title:"अपनी दुनिया 🌍",
+text:`अपनी दुनिया में अपने ही अंदाज से रहते हैं,<br>
+कम लोगों से मिलते हैं, मगर दिल से मिलते हैं।
+<br><br>
+यादव हैं हम, दिखावा पसंद नहीं,<br>
+सादगी से जीना हमें किसी से कम नहीं।`
+},
+
+{
+title:"यादव स्वैग 🔥",
+text:`चेहरे पर सादगी, बातों में दम रखते हैं,<br>
+दिल में बड़े-बड़े अरमान रखते हैं।
+<br><br>
+अपनी पहचान खुद बनाने निकले हैं,<br>
+यादव हैं हम, हौसलों में उड़ान रखते हैं।`
+},
+
+{
+title:"सपनों का सफर 🦅",
+text:`रास्ते कठिन हों तो घबराया नहीं करते,<br>
+अपने सपनों से कभी मुंह मोड़ा नहीं करते।
+<br><br>
+यादव हैं हम, मंजिल तक जाएंगे,<br>
+मेहनत से अपनी अलग दुनिया बनाएंगे।`
+},
+
+{
+title:"इज्जत सबसे पहले ❤️",
+text:`ना दौलत से रिश्ता, ना शोहरत से प्यार है,<br>
+हमारे लिए अपनों का सम्मान सबसे खास है।
+<br><br>
+इज्जत देना हमारी पहचान है,<br>
+यही हमारे परिवार का संस्कार है।`
+},
+
+{
+title:"अपनी कहानी 📖",
+text:`कहानी अपनी खुद ही लिखेंगे,<br>
+मेहनत के रंग हर पन्ने पर दिखेंगे।
+<br><br>
+यादव नाम से पहचान बनाएंगे,<br>
+अच्छे कर्मों से इतिहास सजाएंगे।`
+},
+
+{
+title:"दिलदार यादव ❤️",
+text:`दिल में जगह बनाना जानते हैं,<br>
+रिश्तों को दिल से निभाना जानते हैं।
+<br><br>
+जो प्यार से मिले, उसे प्यार देते हैं,<br>
+हर इंसान की इज्जत करना जानते हैं।`
+},
+
+{
+title:"अलग पहचान 👑",
+text:`भीड़ में शामिल होना जरूरी नहीं,<br>
+अपनी पहचान बनाना जरूरी है।
+<br><br>
+यादव हैं हम, मेहनत हमारी कहानी है,<br>
+अपने नाम को रोशन करना जिम्मेदारी है।`
+},
+
+{
+title:"वक्त का इंतजार ⏳",
+text:`आज भले ही हमारा नाम छोटा है,<br>
+लेकिन सपनों का आसमान बहुत बड़ा है।
+<br><br>
+वक्त के साथ मेहनत रंग लाएगी,<br>
+अपनी पहचान एक दिन दूर तक जाएगी।`
+},
+
+{
+title:"शाही अंदाज 👑",
+text:`ना ताज की चाह, ना तख्त का अरमान है,<br>
+सादगी में जीना ही हमारी शान है।
+<br><br>
+यादव हैं हम, दिल में सम्मान रखते हैं,<br>
+अपने संस्कारों को सबसे ऊपर रखते हैं।`
+},
+
+{
+title:"SHIVA की कलम ✍️",
+text:`कलम से अपनी पहचान बनाएंगे,<br>
+हर पन्ने पर नए सपने सजाएंगे।
+<br><br>
+यादव नाम और शायरी का ये सफर रहेगा,<br>
+SHIVA का लिखा हर शब्द याद रहेगा।
+<br><br>
+ये किताब सिर्फ शायरी नहीं,<br>
+अपने अंदाज और जज्बातों की कहानी है।`
+}
+
+];
+
+/* =================================
+   AUTOMATIC BOOK INDEX
+================================= */
+
+const book=document.getElementById("book");
+
+function createIndex(start,end,pageNumber){
+
+ const page=document.createElement("div");
+ page.className="page";
+
+ const content=document.createElement("div");
+ content.className="page-content";
+
+ content.innerHTML=`
+ <h2>विषय सूची 📖</h2>
+ <p style="font-size:10px;text-align:left;margin-bottom:8px">
+ SHAYARI COLLECTION • SHIVA
+ </p>
+ `;
+
+ const list=document.createElement("ul");
+ list.className="index-list";
+
+ pages.slice(start,end).forEach((item,i)=>{
+
+  const li=document.createElement("li");
+
+  const name=document.createElement("span");
+  name.textContent=(start+i+1)+". "+item.title;
+
+  const num=document.createElement("span");
+  num.textContent=String(start+i+1).padStart(2,"0");
+
+  li.appendChild(name);
+  li.appendChild(num);
+  list.appendChild(li);
+
+ });
+
+ content.appendChild(list);
+
+ const sign=document.createElement("div");
+ sign.className="signature";
+ sign.textContent="Written with Shiva";
+
+ const number=document.createElement("div");
+ number.className="number";
+ number.textContent=" "+pageNumber;
+
+ content.appendChild(sign);
+ content.appendChild(number);
+
+ page.appendChild(content);
+ book.appendChild(page);
+}
+
+/* Two index pages: 20 + 19 entries */
+
+createIndex(0,20,1);
+createIndex(20,39,2);
+
+/* =================================
+   CREATE ALL SHAYARI PAGES
+================================= */
+
+pages.forEach((item,index)=>{
+
+ const page=document.createElement("div");
+ page.className="page";
+
+ const content=document.createElement("div");
+ content.className="page-content "+
+ (index%2===0?"left-paper":"");
+
+ const heading=document.createElement("h2");
+ heading.textContent=item.title;
+
+ const para=document.createElement("p");
+ para.innerHTML=item.text;
+
+ const sign=document.createElement("div");
+ sign.className="signature";
+ sign.textContent="Written with Shiva";
+
+ const number=document.createElement("div");
+ number.className="number";
+ number.textContent="— "+(index+1)+" —";
+
+ content.appendChild(heading);
+ content.appendChild(para);
+ content.appendChild(sign);
+ content.appendChild(number);
+
+ page.appendChild(content);
+ book.appendChild(page);
+
+});
+
+/* BACK COVER */
+
+const back=document.createElement("div");
+back.className="page";
+back.dataset.density="hard";
+
+back.innerHTML=`
+<div class="page-content cover">
+ <div class="ornament">✦</div>
+ <h2>THE END</h2>
+ <p>THANK YOU FOR READING</p>
+ <br>
+ <p>39 SHAYARI COLLECTION</p>
+ <div class="ornament">❖</div>
+ <p>WRITTEN WITH SHIVA</p>
+</div>
+`;
+
+book.appendChild(back);
+
+/* =================================
+   3D PAGE FLIP ENGINE
+================================= */
+
+const pageFlip=new St.PageFlip(book,{
+ width:480,
+ height:650,
+ size:"stretch",
+ minWidth:140,
+ maxWidth:500,
+ minHeight:250,
+ maxHeight:700,
+ drawShadow:true,
+ flippingTime:1000,
+ usePortrait:false,
+ startPage:0,
+ autoSize:true,
+ maxShadowOpacity:0.65,
+ showCover:true,
+ mobileScrollSupport:false,
+ swipeDistance:25,
+ clickEventForward:true,
+ useMouseEvents:true
+});
+
+pageFlip.loadFromHTML(
+ document.querySelectorAll(".page")
+);
+
+/* BUTTONS */
+
+function flipNext(){
+ pageFlip.flipNext("top");
+}
+
+function flipPrev(){
+ pageFlip.flipPrev("top");
+}
+
+/* PAGE COUNTER */
+
+function updateInfo(){
+
+ const current=pageFlip.getCurrentPageIndex()+1;
+ const total=pageFlip.getPageCount();
+
+ document.getElementById("pageInfo").innerText=
+ "PAGE "+current+" / "+total;
+}
+
+pageFlip.on("flip",updateInfo);
+pageFlip.on("init",updateInfo);
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",function(e){
+
+ if(e.key==="ArrowRight")flipNext();
+ if(e.key==="ArrowLeft")flipPrev();
+
+});
+
+/* FULLSCREEN */
+
+function fullScreen(){
+
+ const stage=document.querySelector(".stage");
+
+ if(!document.fullscreenElement){
+
+  if(stage.requestFullscreen){
+   stage.requestFullscreen();
+  }
+
+ }else{
+
+  document.exitFullscreen();
+
+ }
+}
+
+</script>
+
+</body>
+</html>
